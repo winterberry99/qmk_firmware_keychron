@@ -1,0 +1,10 @@
+# AUTO_SHIFT_ENABLE = yes # Not using - need to dial in tapping term
+# AUTO_SHIFT_REPEAT = yes
+CAPS_WORD_ENABLE = yes
+# CONSOLE_ENABLE = yes # Not enough space - There are not enough available endpoints to support all functions. Please disable one or more of the following: Mouse Keys, Extra Keys, Console, NKRO, MIDI, Serial, Steno
+# DYNAMIC_MACRO_ENABLE = yes # Not working
+# DYNAMIC_TAPPING_TERM_ENABLE = yes  # Not using
+LAYER_LOCK_ENABLE = yes # Not working>
+MOUSEKEY_ENABLE = yes
+TAP_DANCE_ENABLE = yes
+VIA_ENABLE = yes
