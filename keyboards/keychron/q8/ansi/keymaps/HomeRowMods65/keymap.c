@@ -14,6 +14,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "config.h"
 #include QMK_KEYBOARD_H
 
 // clang-format off
@@ -131,41 +132,37 @@
 /* KEY KEYMAP // clang-format off  */
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [layer0] = LAYOUT_ansi_69(
-        QK_GESC ,   KC_1    ,   KC_2    ,   KC_3    ,   KC_4    ,   KC_5    ,   KC_6    ,   /**/   KC_7    ,   KC_8    ,   KC_9    ,   KC_0    ,   KC_MINS ,   KC_EQL  ,   KC_BSPC ,   KC_DEL  ,
-        KC_TAB  ,   KC_Q    ,   KC_W    ,   KC_E    ,   KC_R    ,   KC_T    ,   /**/   KC_Y    ,   KC_U    ,   KC_I    ,   KC_O    ,   KC_P    ,   KC_LBRC ,   KC_RBRC ,   GUI_BSLS,   KC_HOME ,
-        KC_CAPS ,   KC_A    ,   ALT_S   ,   CTL_D   ,   SFT_F   ,   KC_G    ,   /**/   KC_H    ,   SFT_J   ,   CTL_K   ,   ALT_L   ,   KC_SCLN ,   KC_QUOT ,               KC_ENT  ,   KC_END  ,
-        KC_LSFT ,   KC_Z    ,   KC_X    ,   KC_C    ,   KC_V    ,   KC_B    ,   /**/   KC_B    ,   KC_N    ,   KC_M    ,   KC_COMM ,   KC_DOT  ,   KC_SLSH ,   KC_RSFT ,   KC_UP   ,
-        LCTL_ENT,   LALT_BSPC,  LCTL_DEL,               KC_SPC  ,   OSL(1)  ,   /**/   OSL(2)  ,               KC_SPC  ,               RCTL_TAB,               KC_LEFT ,   KC_DOWN ,   KC_RGHT
+        QK_GESC ,   KC_1    ,   KC_2    ,   KC_3    ,   KC_4    ,   KC_5    ,   KC_6    ,          KC_7    ,   KC_8    ,   KC_9    ,   KC_0    ,   KC_MINS ,   KC_EQL  ,   KC_BSPC ,   KC_DEL  ,
+        KC_TAB  ,   KC_Q    ,   KC_W    ,   KC_E    ,   KC_R    ,   KC_T    ,          KC_Y    ,   KC_U    ,   KC_I    ,   KC_O    ,   KC_P    ,   KC_LBRC ,   KC_RBRC ,   GUI_BSLS,   KC_HOME ,
+        KC_CAPS ,   KC_A    ,   ALT_S   ,   CTL_D   ,   SFT_F   ,   KC_G    ,                      KC_H    ,   SFT_J   ,   CTL_K   ,   ALT_L   ,   KC_SCLN ,   KC_QUOT ,   KC_ENT  ,   KC_END  ,
+        KC_LSFT ,   KC_Z    ,   KC_X    ,   KC_C    ,   KC_V    ,   KC_B    ,          KC_B    ,   KC_N    ,   KC_M    ,   KC_COMM ,   KC_DOT  ,   KC_SLSH ,   KC_RSFT ,   KC_UP   ,
+        LCTL_ENT,   LALT_BSPC,  LCTL_DEL,               KC_SPC  ,   OSL(1)  ,          OSL(2)  ,               KC_SPC  ,               RCTL_TAB,               KC_LEFT ,   KC_DOWN ,   KC_RGHT
     ),
-
     [layer1] = LAYOUT_ansi_69(
-        _______ ,   KC_F1   ,   KC_F2   ,   KC_F3   ,   KC_F4   ,   KC_F5   ,   KC_F6   ,   /**/   KC_F7   ,   KC_F8   ,   KC_F9   ,   KC_F10  ,   KC_F11  ,   KC_F12  ,   DEL_LINE,   DEL_ALL ,
-        KC_A ,   KC_1    ,   KC_2    ,   KC_3    ,   KC_4    ,   KC_5    ,   /**/   KC_6    ,   KC_7    ,   KC_8    ,   KC_9    ,   KC_0    ,   CRLY_BRC,   SQ_BRKT ,   XXXXXXX ,   KC_PGUP ,
-        EMAIL   ,   C_A_TAB ,   KC_PSCR ,   KC_CALC ,   KC_MYCM ,   XXXXXXX ,   /**/   KC_UP   ,   KC_LEFT ,   KC_DOWN ,   KC_RIGHT,   PAREN   ,   QUOP    ,               _______ ,   KC_PGDN ,
-        _______ ,   CTL_N   ,   CTL_I   ,   CTL_EQL ,   CTL_MINS,   AGP_CON ,   /**/   TO(0)   ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_P1   ,   _______ ,   _______ ,
-        _______ ,   _______ ,   _______ ,               SPC_x2  ,   TO(1)   ,   /**/   OSL(2)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
+        _______ ,   KC_F1   ,   KC_F2   ,   KC_F3   ,   KC_F4   ,   KC_F5   ,   KC_F6   ,          KC_F7   ,   KC_F8   ,   KC_F9   ,   KC_F10  ,   KC_F11  ,   KC_F12  ,   DEL_LINE,   DEL_ALL ,
+        _______ ,   KC_1    ,   KC_2    ,   KC_3    ,   KC_4    ,   KC_5    ,          KC_6    ,   KC_7    ,   KC_8    ,   KC_9    ,   KC_0    ,   CRLY_BRC,   SQ_BRKT ,   XXXXXXX ,   KC_PGUP ,
+        EMAIL   ,   C_A_TAB ,   KC_PSCR ,   KC_CALC ,   KC_MYCM ,   XXXXXXX ,                      KC_INS  ,   KC_HOME ,   KC_PGUP ,   XXXXXXX ,   PAREN   ,   QUOP    ,   _______ ,   KC_PGDN ,
+        _______ ,   CTL_N   ,   CTL_I   ,   CTL_EQL ,   CTL_MINS,   AGP_CON ,          TO(0)   ,   KC_DEL  ,   KC_END  ,   XXXXXXX ,   XXXXXXX ,   KC_P1   ,   _______ ,   _______ ,
+        _______ ,   _______ ,   _______ ,               SPC_x2  ,   TO(1)   ,          OSL(2)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
     ),
-
     [layer2] = LAYOUT_ansi_69(
-        _______ ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   /**/   XXXXXXX ,   XXXXXXX ,   KC_MPRV ,   KC_MRWD ,   KC_MFFD ,   KC_MNXT ,   KC_MPLY ,   KC_MUTE ,
-        KC_B ,   XXXXXXX ,   WARN    ,   ERR     ,   XXXXXXX ,   XXXXXXX ,   /**/   XXXXXXX ,   KC_INS  ,   KC_HOME ,   KC_PGUP ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_VOLU ,
-        DOMAIN  ,   PY_PRNT ,   INFO    ,   DEBUG   ,   XXXXXXX ,   XXXXXXX ,   /**/   XXXXXXX ,   KC_DEL  ,   KC_END  ,   KC_PGDN ,   XXXXXXX ,   XXXXXXX ,               _______ ,   KC_VOLD ,
-        _______ ,   XXXXXXX ,   EXC     ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   /**/   TO(0)   ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_P2   ,   _______ ,   _______ ,
-        _______ ,   _______ ,   _______ ,               _______ ,   TO(2)   ,   /**/   OSL(3)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
+        _______ ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,          XXXXXXX ,   XXXXXXX ,   KC_MPRV ,   KC_MRWD ,   KC_MFFD ,   KC_MNXT ,   KC_MPLY ,   KC_MUTE ,
+        _______ ,   XXXXXXX ,   WARN    ,   ERR     ,   XXXXXXX ,   XXXXXXX ,          XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_VOLU ,
+        DOMAIN  ,   PY_PRNT ,   INFO    ,   DEBUG   ,   XXXXXXX ,   XXXXXXX ,                      KC_LEFT ,   KC_DOWN ,   KC_UP   ,   KC_RIGHT,   XXXXXXX ,   XXXXXXX ,   _______ ,   KC_VOLD ,
+        _______ ,   XXXXXXX ,   EXC     ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,          TO(0)   ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_P2   ,   _______ ,   _______ ,
+        _______ ,   _______ ,   _______ ,               _______ ,   TO(2)   ,          OSL(3)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
     ),
-
-    [_HARDWARE_LYR] = LAYOUT_ansi_69(
-        _______ ,   KC_BRID ,   KC_BRIU ,   RM_VALD ,   RM_VALU ,   XXXXXXX ,   XXXXXXX ,   /**/   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_MUTE ,
-        KC_C ,   RM_NEXT ,   RM_VALU ,   RM_HUEU ,   RM_SATU ,   RM_SPDU ,   /**/   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   QK_BOOT ,   KC_VOLU ,
-        _______ ,   RM_PREV ,   RM_VALD ,   RM_HUED ,   RM_SATD ,   RM_SPDD ,   /**/   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,               _______ ,   KC_VOLD ,
-        _______ ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   /**/   TO(0)   ,   NK_TOGG ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_P3   ,   _______ ,   _______ ,
-        KC_E ,   _______ ,   _______ ,               _______ ,   TO(3)   ,   /**/   OSL(4)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
+    [_HARDWARE_LYR] = LAYOUT_ansi_69( /*QK_BOOT only on backslash key puts QK_BOOT & red led on Enter key. Adding QK_BOOT on Enter key puts QK_BOOT & red led on backslahs key and Enter key is KC_TRNS.*/
+        _______ ,   KC_BRID ,   KC_BRIU ,   RM_VALD ,   RM_VALU ,   XXXXXXX ,   XXXXXXX ,        XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_MUTE ,
+        _______ ,   RM_NEXT ,   RM_VALU ,   RM_HUEU ,   RM_SATU ,   RM_SPDU ,        XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   QK_BOOT ,   KC_VOLU ,
+        _______ ,   RM_PREV ,   RM_VALD ,   RM_HUED ,   RM_SATD ,   RM_SPDD ,                    XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   QK_BOOT ,   KC_VOLD ,
+        _______ ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,        TO(0)   ,   NK_TOGG ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_P3   ,   _______ ,   _______ ,
+        _______ ,   _______ ,   _______ ,               _______ ,   TO(3)   ,        OSL(4)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
     ),
-
     [_COLOR_LYR] = LAYOUT_ansi_69(
         _______ ,   RED     ,   ORANGE  ,   YELLOW  ,   GOLD    ,   CHARTREUSE, GREEN   ,   /**/   SPRINGGREEN, CYAN   ,   TEAL    ,   BLUE    ,   PURPLE  ,   MAGENTA ,   XXXXXXX ,   XXXXXXX ,
-        KC_D ,   RED     ,   ORANGE  ,   YELLOW  ,   GOLD    ,   CHARTREUSE, /**/   GREEN   ,   SPRINGGREEN, CYAN   ,   TEAL    ,   BLUE    ,   PURPLE  ,   MAGENTA ,   XXXXXXX ,   XXXXXXX ,
-        _COLORS ,   GOLDENROD,  CORAL   ,   TURQUOISE,  AZURE   ,   PINK    ,   /**/   WHITE   ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,               XXXXXXX ,   XXXXXXX ,
+        _______ ,   RED     ,   ORANGE  ,   YELLOW  ,   GOLD    ,   CHARTREUSE, /**/   GREEN   ,   SPRINGGREEN, CYAN   ,   TEAL    ,   BLUE    ,   PURPLE  ,   MAGENTA ,   XXXXXXX ,   XXXXXXX ,
+        _COLORS ,   GOLDENROD,  CORAL   ,   TURQUOISE,  AZURE   ,   PINK    ,   /**/               WHITE   ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,
         _______ ,   GOLDENROD,  CORAL   ,   TURQUOISE,  AZURE   ,   PINK    ,   /**/   TO(0)   ,   WHITE   ,   XXXXXXX ,   XXXXXXX ,   XXXXXXX ,   KC_P4   ,   _______ ,   _______ ,
         _______ ,   _______ ,   _______ ,               _______ ,   TO(4)   ,   /**/   OSL(1)  ,               _______ ,               _______ ,               _______ ,   _______ ,   _______
     )
@@ -397,14 +394,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         }
     };
 
+
 /* LAYER INDICATORS */
  bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
-    // // Make RSFT white when Caps Lock is on - NOT WORKING
-    // if (host_keyboard_led_state().caps_lock) {
-    //     RGB_MATRIX_INDICATOR_SET_COLOR(69, 255, 255, 255);
-    // } else {
-    //     RGB_MATRIX_INDICATOR_SET_COLOR(69, 0, 0, 0);
-    // };
+    // Caps lock indicator
+    if (host_keyboard_led_state().caps_lock) {
+        RGB_MATRIX_INDICATOR_SET_COLOR(CAPS_LOCK_LED_INDEX, 255, 255, 255);
+    } else {
+        RGB_MATRIX_INDICATOR_SET_COLOR(CAPS_LOCK_LED_INDEX, 0, 0, 0);
+    };
 
     uint8_t b2 = 50;
     uint8_t r_fn = 63;
@@ -417,7 +415,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             case 4:
                 rgb_matrix_set_color(i, RGB_WHITE);
                 // Layers
-                rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
+                // rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
                 rgb_matrix_set_color(r_fn, RGB_TEAL); // OSL(1)
                 // All colors
                 rgb_matrix_set_color(1, RGB_RED);
@@ -460,19 +458,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             case 3:
                 rgb_matrix_set_color(i, RGB_PURPLE);
                 // Layers
-                // rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
+                rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
                 rgb_matrix_set_color(r_fn, RGB_WHITE); // OSL(4)
                 break;
             case 2:
                 rgb_matrix_set_color(i, RGB_BLUE);
                 // Layers
-                // rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
+                rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
                 rgb_matrix_set_color(r_fn, RGB_PURPLE); // OSL(3)
                 break;
             case 1:
                 rgb_matrix_set_color(i, RGB_TEAL);
                 // Layers
-                // rgb_matrix_set_color(b2, R4GB_ORANGE); // TO())
+                rgb_matrix_set_color(b2, RGB_ORANGE); // TO())
                 rgb_matrix_set_color(r_fn, RGB_BLUE); // OSL(2)
                 // ArcGIS Pro
                 rgb_matrix_set_color(45, HSV_WHITE);
