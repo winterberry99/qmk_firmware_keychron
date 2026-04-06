@@ -43,11 +43,12 @@
 #    define ONESHOT_TIMEOUT 5000  /* Time (in ms) before the one shot key is released */
 
 // Tap-Hold
-#    define TAPPING_TERM 250
-#    define TAPPING_TERM_PER_KEY
-// #    define RETRO_TAPPING // affecting tap dance?
-// #    define QUICK_TAP_TERM 0
-#    define PERMISSIVE_HOLD
+// https://www.reddit.com/r/ErgoMechKeyboards/comments/1q1jo3c/urobs_zmk_timeless_home_row_mods_ported_to_native/
+#   define TAPPING_TERM 250
+#   define PERMISSIVE_HOLD
+#   define FLOW_TAP_TERM 150
+#   define CHORDAL_HOLD
+#   define SPECULATIVE_HOLD
 
 // Auto-Shift
 #    define AUTO_SHIFT_TIMEOUT 200
